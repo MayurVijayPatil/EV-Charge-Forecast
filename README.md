@@ -89,15 +89,17 @@ cd EV-Charge-Forecast
 ```
 
 ### 2. Install Dependencies
-**Frontend & Backend:**
+**Node.js packages (Frontend & Backend):**
 ```bash
 npm install
 ```
 
-**Machine Learning Engine:**
+**Python ML engine — install exact versions from requirements.txt:**
 ```bash
-pip install pandas numpy scikit-learn
+pip install -r requirements.txt
 ```
+
+> Or manually: `pip install pandas==2.2.2 numpy==1.26.4 scikit-learn==1.4.0`
 
 ### 3. Database Setup
 **Install PostgreSQL** (if not already installed):
@@ -113,9 +115,10 @@ CREATE DATABASE ev_forecast;
 **Configure Environment:**
 Create a `.env` file in the root directory:
 ```env
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/ev_forecast"
+DATABASE_URL="postgresql://YOUR_USERNAME:YOUR_PASSWORD@localhost:5432/ev_forecast"
+SESSION_SECRET="your_random_secret_here"
 ```
-> Replace `postgres:postgres` with your PostgreSQL username and password if different.
+> Replace `YOUR_USERNAME` and `YOUR_PASSWORD` with your PostgreSQL credentials.
 
 ### 4. Initialize Database Schema
 Push the schema to create tables:
@@ -153,16 +156,33 @@ To analyze your own EV dataset:
 
 ## 📂 Project Structure
 
-```bash
+```
 EV-Charge-Forecast/
-├── client/                 # React Frontend Application
-│   ├── src/components/     # Reusable UI Components (Charts, Modals)
-│   └── src/pages/          # Main Route Views (Dashboard, Reports)
-├── server/                 # Backend Logic
-│   ├── routes.ts           # API Endpoints & Controllers
-│   └── forecast.py         # 🐍 Python ML Forecasting Logic
-├── shared/                 # Shared Types (Zod Schemas)
-└── attached_assets/        # 📊 Indian EV Dataset (CSV)
+├── frontend/               # React Frontend (TypeScript + Vite)
+│   ├── src/
+│   │   ├── components/     # Reusable UI components (Charts, Sidebar, Header)
+│   │   ├── hooks/          # Custom React hooks (auth, data fetching)
+│   │   └── pages/          # Route pages (Dashboard, Forecasts, Reports …)
+│   └── index.html
+├── backend/                # Express Backend (Node.js + TypeScript)
+│   ├── index.ts            # Server entry point (session, passport, middleware)
+│   ├── routes.ts           # All REST API endpoints
+│   ├── storage.ts          # Database queries (per-user data isolation)
+│   ├── db.ts               # PostgreSQL + Drizzle ORM connection
+│   ├── forecast.py         # Python ML engine (LOO-CV, regression models)
+│   ├── grid-analysis.py    # Grid impact analysis helper
+│   └── csv-parser.ts       # Smart CSV format detection & parsing
+├── shared/                 # Shared between frontend and backend
+│   ├── schema.ts           # Database schema + Zod types
+│   ├── routes.ts           # Type-safe API route definitions
+│   └── constants.ts        # Environmental & infrastructure constants
+├── data/                   # Sample datasets (VAHAN + IEA)
+│   ├── ev_india_states_VAHAN.csv
+│   └── ev_global_dataset_IEA.csv
+├── script/                 # Build scripts
+├── requirements.txt        # Python dependencies (pandas, numpy, scikit-learn)
+├── package.json            # Node.js dependencies
+└── .env                    # Environment variables (DATABASE_URL, SESSION_SECRET)
 ```
 
 ---

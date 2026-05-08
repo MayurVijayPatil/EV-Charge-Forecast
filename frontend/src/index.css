@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Blue and Emerald Palette for Government/Eco Tech feel */
+  --font-body: 'Inter', sans-serif;
+  --font-display: 'Oswald', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'Courier New', Courier, monospace;
+  --font-serif: Georgia, 'Times New Roman', serif;
+
+  /* H S L */
+  --background: 210 20% 98%;      /* Soft off-white */
+  --foreground: 222 47% 11%;      /* Deep navy mostly black */
+
+  --card: 0 0% 100%;              /* White card background */
+  --card-foreground: 222 47% 11%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+
+  --primary: 215 100% 45%;        /* Official government blue */
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 150 90% 35%;       /* Deep Emerald Green for eco/sustainability */
+  --secondary-foreground: 0 0% 100%;
+
+  --muted: 210 40% 96%;           /* Light gray-blue */
+  --muted-foreground: 215 16% 47%;
+
+  --accent: 38 92% 50%;           /* Subtle Amber for highlights/warnings */
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 215 100% 45%;
+  --radius: 0.5rem;
+
+  /* Chart Colors */
+  --chart-1: 215 100% 45%;
+  --chart-2: 150 90% 35%;
+  --chart-3: 38 92% 50%;
+  --chart-4: 270 60% 55%;
+  --chart-5: 0 84% 60%;
+
+  /* Sidebar */
+  --sidebar: 210 20% 96%;
+  --sidebar-foreground: 222 47% 11%;
+  --sidebar-border: 214 32% 91%;
+  --sidebar-ring: 215 100% 45%;
+  --sidebar-primary: 215 100% 45%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 210 40% 96%;
+  --sidebar-accent-foreground: 222 47% 11%;
+
+  /* Chart Colors for Recharts (legacy) */
+  --color-bev: 215 100% 45%;
+  --color-phev: 150 90% 35%;
+  --color-demand: 38 92% 50%;
+}
+
+.dark {
+  --background: 222 47% 11%;
+  --foreground: 210 40% 98%;
+
+  --card: 222 47% 14%;
+  --card-foreground: 210 40% 98%;
+
+  --popover: 222 47% 11%;
+  --popover-foreground: 210 40% 98%;
+
+  --primary: 215 90% 55%;
+  --primary-foreground: 222 47% 11%;
+
+  --secondary: 150 70% 45%;
+  --secondary-foreground: 222 47% 11%;
+
+  --muted: 217 33% 17%;
+  --muted-foreground: 215 20% 65%;
+
+  --accent: 38 92% 50%;
+  --accent-foreground: 222 47% 11%;
+
+  --destructive: 0 62% 30%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 217 33% 17%;
+  --input: 217 33% 17%;
+  --ring: 215 90% 55%;
+
+  /* Chart Colors (dark) */
+  --chart-1: 215 90% 55%;
+  --chart-2: 150 70% 45%;
+  --chart-3: 38 92% 55%;
+  --chart-4: 270 60% 65%;
+  --chart-5: 0 62% 50%;
+
+  /* Sidebar (dark) */
+  --sidebar: 222 47% 11%;
+  --sidebar-foreground: 210 40% 98%;
+  --sidebar-border: 217 33% 17%;
+  --sidebar-ring: 215 90% 55%;
+  --sidebar-primary: 215 90% 55%;
+  --sidebar-primary-foreground: 222 47% 11%;
+  --sidebar-accent: 217 33% 17%;
+  --sidebar-accent-foreground: 210 40% 98%;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight text-foreground;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/70 dark:bg-black/40 backdrop-blur-md border border-white/20 dark:border-white/10 shadow-xl;
+  }
+  
+  .dashboard-card {
+    @apply bg-card text-card-foreground rounded-xl border border-border/50 shadow-sm transition-all duration-300 hover:shadow-md hover:border-primary/20;
+  }
+}

@@ -49,10 +49,14 @@ export const api = {
       method: 'POST' as const,
       path: '/api/forecasts/generate',
       input: z.object({
-        region: z.string(),
-        evType: z.string(),
-        startYear: z.number(),
-        endYear: z.number(),
+        region: z.string().min(1, "Please select a region"),
+        evType: z.string().min(1, "Please select an EV type"),
+        startYear: z.number().min(2000, "Start year must be 2000 or later").max(2100, "Start year must be before 2100"),
+        endYear: z.number().min(2000, "End year must be 2000 or later").max(2100, "End year must be before 2100"),
+        scenario: z.enum(["conservative", "moderate", "aggressive"]).default("moderate"),
+      }).refine(data => data.endYear >= data.startYear, {
+        message: "End year must be greater than or equal to start year",
+        path: ["endYear"]
       }),
       responses: {
         201: z.array(z.custom<typeof forecasts.$inferSelect>()),

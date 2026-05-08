@@ -11,4 +11,5 @@ export default defineConfig({
   dbCredentials: {
     url: process.env.DATABASE_URL,
   },
+  tablesFilter: ["users", "regions", "ev_stats", "charging_records", "forecasts", "grid_capacity", "charging_profiles", "api_keys"],
 });
