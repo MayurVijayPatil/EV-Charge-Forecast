@@ -49,13 +49,16 @@ const CSS = `
 .lp-btn-s:hover{background:rgba(255,255,255,.08);border-color:rgba(0,212,255,.35);}
 /* HERO VISUAL */
 .lp-hero-visual{position:relative;align-self:stretch;min-height:520px;}
-.lp-car-scene{position:absolute;inset:0;border-radius:20px;overflow:hidden;}
-.lp-car-bg{position:absolute;inset:0;background:url('/landing/ev-car.png') no-repeat;background-size:195%;background-position:50% 84%;}
-.lp-car-fl{position:absolute;top:0;left:0;bottom:0;width:34%;background:linear-gradient(to right,#0a0a0f 45%,transparent);z-index:2;}
-.lp-car-fr{position:absolute;top:0;right:0;bottom:0;width:10%;background:linear-gradient(to left,rgba(10,10,15,.65),transparent);z-index:2;}
-.lp-car-ft{position:absolute;top:0;left:0;right:0;height:46%;background:linear-gradient(to bottom,#0a0a0f 55%,transparent);z-index:2;}
-.lp-car-fb{position:absolute;bottom:0;left:0;right:0;height:16%;background:linear-gradient(to top,#0a0a0f,transparent);z-index:2;}
-.lp-car-tint{position:absolute;inset:0;background:rgba(0,25,10,.18);z-index:1;}
+.lp-car-scene{
+  position:absolute;inset:0;border-radius:24px;overflow:hidden;
+  box-shadow:0 8px 80px rgba(0,0,0,.7);
+}
+.lp-car-bg{position:absolute;inset:0;background:url('/landing/ev-car.png') no-repeat;background-size:cover;background-position:center center;}
+.lp-car-fl{position:absolute;top:0;left:0;bottom:0;width:10%;background:linear-gradient(to right,#0a0a0f,transparent);z-index:2;}
+.lp-car-fr{position:absolute;top:0;right:0;bottom:0;width:5%;background:linear-gradient(to left,#0a0a0f,transparent);z-index:2;}
+.lp-car-ft{position:absolute;top:0;left:0;right:0;height:8%;background:linear-gradient(to bottom,#0a0a0f,transparent);z-index:2;}
+.lp-car-fb{position:absolute;bottom:0;left:0;right:0;height:8%;background:linear-gradient(to top,#0a0a0f,transparent);z-index:2;}
+.lp-car-tint{position:absolute;inset:0;background:rgba(0,15,8,.12);z-index:1;}
 .lp-fbadge{position:absolute;z-index:5;background:rgba(5,11,22,.88);backdrop-filter:blur(14px);border:1px solid rgba(0,212,255,.25);border-radius:14px;padding:13px 17px;box-shadow:0 8px 32px rgba(0,0,0,.5);}
 .lp-fbadge.g{border-color:rgba(57,255,20,.25);}
 .lp-fblbl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,212,255,.6);margin-bottom:5px;}
@@ -396,21 +399,6 @@ export default function Landing() {
               <div className="lp-car-tint" />
               <div className="lp-car-fl" /><div className="lp-car-fr" />
               <div className="lp-car-ft" /><div className="lp-car-fb" />
-              <div className="lp-fbadge" style={{ top: "36%", right: "6%" }}>
-                <div className="lp-fblbl">Battery Level</div>
-                <div className="lp-fbval">72% ↑</div>
-              </div>
-              <div className="lp-fbadge g" style={{ bottom: "22%", right: "22%" }}>
-                <div className="lp-fblbl">Charge Rate</div>
-                <div className="lp-fbval">22 kW</div>
-              </div>
-              <div className="lp-fbadge" style={{ bottom: "22%", left: "32%", borderColor: "rgba(57,255,20,.22)" }}>
-                <div className="lp-fblbl" style={{ color: "rgba(57,255,20,.6)" }}>Range Added</div>
-                <div className="lp-fbval" style={{ color: "#39ff14" }}>+148 km</div>
-              </div>
-              <div style={{ position: "absolute", bottom: "36%", left: "50%", zIndex: 5 }}>
-                <div className="lp-pring" /><div className="lp-pring p2" /><div className="lp-pring p3" />
-              </div>
             </div>
           </div>
         </section>
